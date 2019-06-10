@@ -1,5 +1,3 @@
-# RxJava Best Practices
-
 TODO: Add an introduction
 
 ## Naming Conventions
