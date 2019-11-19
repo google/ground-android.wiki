@@ -30,3 +30,24 @@ Returns a stream that emits a single value shortly after subscription, and then 
   * `Observable<String> getKittenOnceAndStream()`
 
 Methods that are expected to emit *n* items and then complete should follow the same pattern as `Single` and `Maybe` above (e.g., `getKittens()`).
+
+## Threading
+
+Ground includes several longer running operations like calls to the local and remote data stores that must be run in a background thread, with results appearing in the UI, which is rendered on Android's "main" thread. There are a few gotchas with RxJava that we seek to avoid by standardizing our usage of related [`subscribeOn()`](http://reactivex.io/documentation/operators/subscribeon.html) and [`observeOn()`](http://reactivex.io/documentation/operators/observeon.html) operators for thread switching.
+
+### `subscribeOn()` upstream
+
+Since `subscribeOn()` determines which thread a stream will run on, regardless at what point in the chain it appears, we would be tempted to declare it at the point of subscription for consistency and simplicity. 
+
+Since coordinating operators use the threads they interact with ([RxJava/#6428](https://github.com/ReactiveX/RxJava/issues/6428#issuecomment-472317163)), however, streams created inside `flatMap()` would run on the main thread, regardless of whether a background thread is specified with `subscribeOn` on the outer stream. For that reason, we push the use of `subscribeOn()` upstream, as close to the actual background work as is reasonable. For example, we would do this where we interact with DAOs:
+
+```java
+  return db.featureDao()
+      .findById(featureId)
+      .subscribeOn(Schedulers.io());
+```
+Since `subscribeOn()` runs codes
+
+### `observeOn()` downstream
+
+TODO
