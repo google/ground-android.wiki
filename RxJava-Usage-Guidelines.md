@@ -2,18 +2,18 @@
 
 In order to keep our usage of RxJava clear and consistent, we adhere to a few simple naming conventions outlined here.
 
-### `Completable`
+### Completable
 
 Methods that return completable are typically actions, and should use standard Java naming where the method is named for the action being taken.
  * `Completable saveKittens(List<Kitten> kittens))`
 
-### `Single` and `Maybe`
+### Single and Maybe
 
 Methods that asynchronously return `Single` or `Maybe` may be named using the same convention as other Java accessor methods. Example:
 
   * `Single<Kitten> getKitten()`
 
-### `Observable` and `Flowable`
+### Observable and Flowable
 
 Methods that return a stream that is not expected to complete during the lifetime ofits enclosing context (view, application, etc.) use the following naming convention:
 
@@ -35,7 +35,7 @@ Methods that are expected to emit *n* items and then complete should follow the 
 
 Ground includes several longer running operations like calls to the local and remote data stores that must be run in a background thread, with results appearing in the UI, which is rendered on Android's "main" thread. There are a few gotchas with RxJava that we seek to avoid by standardizing our usage of related [`subscribeOn()`](http://reactivex.io/documentation/operators/subscribeon.html) and [`observeOn()`](http://reactivex.io/documentation/operators/observeon.html) operators for thread switching.
 
-### `subscribeOn()` upstream
+### subscribeOn(Schedulers.io()) upstream
 
 Since `subscribeOn()` determines which thread a stream will run on, regardless at what point in the chain it appears, we would be tempted to declare it at the point of subscription for consistency and simplicity. 
 
@@ -46,8 +46,14 @@ Since coordinating operators use the threads they interact with ([RxJava/#6428](
       .findById(featureId)
       .subscribeOn(Schedulers.io());
 ```
-Since `subscribeOn()` runs codes
 
-### `observeOn()` downstream
+### observeOn(AndroidSchedulers.mainThread()) before subscribe()
 
-TODO
+Since it's usually our ViewModels which subscribe to the output of streams, we usually want to ensure we're doing so on the UI (main) thread. For example:
+
+```java
+  disposeOnClear(
+      addFeatureClicks
+        .observeOn(AndroidSchedulers.mainThread())
+        .subscribe(this::onFeatureClick));
+```
