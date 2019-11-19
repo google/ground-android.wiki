@@ -1,8 +1,6 @@
-TODO: Add an introduction
-
 ## Naming Conventions
 
-In order to keep the usage of RxJava clear and consistent, this project adheres to the following set of method naming conventions (replace `Kitten` with for the value emitted by the stream):
+In order to keep our usage of RxJava clear and consistent, we adhere to a few simple naming conventions outlined here.
 
 ### `Completable`
 
