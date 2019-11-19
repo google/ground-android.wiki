@@ -27,8 +27,8 @@ Returns a stream that emits a single value and completes:
 
  * `Observable<Kitten> getKittenOnce()`
 
-Returns a stream that emits a value immediately upon subscription, and then eventually emits zero or more additional values during its lifetime.
+Returns a stream that emits a single value shortly after subscription, and then continues to emit additional values as necessary.
 
   * `Observable<String> getKittenOnceAndStream()`
 
-Methods that are expected to emit *n* items and then complete should follow the same pattern as `Single` and `Maybe` above.
+Methods that are expected to emit *n* items and then complete should follow the same pattern as `Single` and `Maybe` above (e.g., `getKittens()`).
