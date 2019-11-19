@@ -57,3 +57,7 @@ Since it's usually our ViewModels which subscribe to the output of streams, we u
         .observeOn(AndroidSchedulers.mainThread())
         .subscribe(this::onFeatureClick));
 ```
+
+### observeOn(..) not needed with LiveDataReactiveStreams.fromPublisher()
+
+`LiveDataReactiveStreams.fromPublisher()` converts Rx streams into `LiveData` objects, which always operate on the UI thread. In these cases `observeOn()` is superfluous.
