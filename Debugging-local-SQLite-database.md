@@ -21,5 +21,7 @@ Press Ctrl-D to exit SQLite shell.
 Alternatively, you can execute SQL directly from command-line shell in a single step:
 
 ```sh
-$ adb shell "su root sqlite3 /data/data/com.google.android.gnd/databases/gnd.db --cmd 'select * from feature';"
+$ adb shell \
+    "su root sqlite3 /data/data/com.google.android.gnd/databases/gnd.db --cmd \
+    'select * from feature';"
 ```
