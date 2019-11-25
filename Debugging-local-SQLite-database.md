@@ -16,6 +16,10 @@ To peek at the local datastore:
     select * from feature;
     ```
 
-You can then access the db directly via command-line shell as per 
+Press Ctrl-D to exit SQLite shell.
 
-Cheat sheet and more tips at https://stackoverflow.com/a/18280430/9986466
+Alternatively, you can execute SQL directly from command-line shell in a single step:
+
+```sh
+$ adb shell "su root sqlite3 /data/data/com.google.android.gnd/databases/gnd.db --cmd 'select * from feature';"
+```
