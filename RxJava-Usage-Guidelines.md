@@ -15,7 +15,7 @@ Methods that asynchronously return `Single` or `Maybe` may be named using the sa
 
 ### Observable and Flowable
 
-Methods that return a stream that is not expected to complete during the lifetime ofits enclosing context (view, application, etc.) use the following naming convention:
+Methods that return a stream that is not expected to complete during the lifetime of its enclosing context (view, application, etc.) use the following naming convention:
 
 Returns a stream that may eventually emit one or more items:
 
