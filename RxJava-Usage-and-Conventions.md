@@ -1,3 +1,11 @@
+## Best Practices
+
+### Side effects
+
+In general, seek to avoid doing actual work through the use of side effects. All state mutating logic should be done by the Observer passed to `subscribe().
+
+Exceptions: `doOnNext()` can be used for logging, debugging, and occasionally for updating secondary UI state like progress spinners.
+
 ## Naming Conventions
 
 In order to keep our usage of RxJava clear and consistent, we adhere to a few simple naming conventions outlined here.
@@ -61,3 +69,4 @@ Since it's usually our ViewModels which subscribe to the output of streams, we u
 ### observeOn(..) not needed with LiveDataReactiveStreams.fromPublisher()
 
 `LiveDataReactiveStreams.fromPublisher()` converts Rx streams into `LiveData` objects, which always operate on the UI thread. In these cases `observeOn()` is superfluous.
+
