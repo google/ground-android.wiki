@@ -2,9 +2,12 @@
 
 ### Side effects
 
-In general, seek to avoid doing actual work through the use of side effects. All state mutating logic should be done by the Observer passed to `subscribe().
+Do not alter state or do actual work in Rx streams via side effects defined by `doOn...()` methods; state mutation logic and actual work should generally be done by the Observer passed to `subscribe().
 
-Exceptions: `doOnNext()` can be used for logging, debugging, and occasionally for updating secondary UI state like progress spinners.
+Exceptions: In some cases, maintaining functional purity comes at great cost to readability. This is generally the case when we need to peek at the stream at an intermediate step, as with logging or updating progress spinners in the UI. 
+We use `doOnSubscribe`, `doOnNext()`, etc. in those cases to avoid needing to wrap and unwrap the stream to pass needed intermediate state through to the Observer.
+
+See https://github.com/Froussios/Intro-To-RxJava/blob/master/Part%203%20-%20Taming%20the%20sequence/1.%20Side%20effects.md for a useful primer on the uses and pitfalls of side effects in RxJava.
 
 ## Naming Conventions
 
