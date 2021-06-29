@@ -1,3 +1,33 @@
+## Annotations
+
+We've defined annotations to help document our use of RxJava observables and communicate their properties. When you declare a new RxJava value, following the [best practices](#best-practices) listed below, annotate the declaration using an appropriate annotation from the following list:
+
+- [`@Hot`](https://github.com/google/ground-android/blob/master/gnd/src/main/java/com/google/android/gnd/rx/annotations/Hot.java): Indicates the Rx value is a *hot* observable. Hot observables emit values regardless of whether they have any active subscriptions. This means that subscribers may not receive every value emitted by the observable depending on when they subscribed. In other words, it's possible to subscribe to a hot observable "too late" and miss some of its emitted values. Additionally, hot observables support sharing the underlying sequence of emitted values with multiple observers. Hot observables tend to begin emitting items upon creation and don't support executing side effects on subscription.
+- [`@Cold`](https://github.com/google/ground-android/blob/master/gnd/src/main/java/com/google/android/gnd/rx/annotations/Cold.java): Indicates the Rx value is a *cold* observable. Cold observables do not emit values until they have an active subscriber. This means that subscribers will receive all values emitted by the observable, barring the effects of operations that filter values or terminate the subscription before all values are processed. Unlike hot observables, cold observables cannot share their sequence of values with multiple observers. When a new observer subscribes to a cold observable, it effectively subscribes to a new copy of the underlying sequence of values the observable emits. The underlying sequence of values each observer receives can also differ depending on how the sequence is produced. 
+
+### Annotation Elements
+
+Both the `Hot` and `Cold` annotations also have the following elements that further describes the properties of the Rx value that they annotate. Each property is a boolean value that, when true, implies the observable has the behaviors detailed in the property's description:
+
+- `errors`: Indicates whether or not the observable can emit errors. When observables emit errors, they'll need to be explicitly handled downstream either in another observable or in a subscription.
+- `replays`: Indicates whether or not the observable will emit previously emitted elements on new subscriptions. An observable can replay all of its elements or only a specific subset. For example, [`BehaviorProcessor`s](http://reactivex.io/RxJava/javadoc/io/reactivex/processors/BehaviorProcessor.html) emit the last emitted item and all subsequent items to new subscribers.
+- `stateful`: Indicates whether or not the observable maintains some form of internal state. If an observable is stateful, its emitted items are not independent, and observers must have access to the complete stream of values in order to properly process the observables emissions. 
+- `terminates`: Indicates whether or not the observable reaches a final state at which point it ceases to emit values. When this value is false, the observable is considered infinite and will continue to emit values to subscribers indefinitely.
+
+By default, `Cold` observables have the following properties:
+
+- `errors`: `true`
+- `replays`: `false`
+- `stateful`: `false`
+- `terminates`: `true`
+
+By default, `Hot` observables have the following properties:
+
+- `errors`: `true`
+- `replays`: `false`
+- `stateful`: `false`
+- `terminates`: `false`
+
 ## Best Practices
 
 ### Side effects
