@@ -1,0 +1,1 @@
+Notes related to usage of Hilt in the application
